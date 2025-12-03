@@ -30,7 +30,7 @@ public class ProductController {
     }
 
     @GetMapping("/products")
-    public List<Product> getAllProducts(@RequestParam(required = false) String name, @RequestParam(required = false) String category) {
+    public List<Product> getAllProducts(@RequestParam(required = false , defaultValue = "") String name, @RequestParam(required = false , defaultValue = "") String category) {
         return this.productService.findAllProducts(name, category);
     }
 }

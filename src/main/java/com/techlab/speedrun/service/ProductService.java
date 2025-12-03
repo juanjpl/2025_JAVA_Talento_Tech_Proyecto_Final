@@ -32,6 +32,18 @@ public class ProductService {
     }
 
     public List<Product> findAllProducts(String name, String category) {
+
+        if(!name.isEmpty() && !category.isEmpty()) {
+            return this.productRepository.findByNameContainingAndCategory(name, category);
+        }
+
+        if(!name.isEmpty()) {
+            return this.productRepository.findByNameContainingIgnoreCase(name);
+        }
+
+        if(!category.isEmpty()) {
+            return this.productRepository.findByNameContainingIgnoreCase(category);
+        }
         return this.productRepository.findAll();
     }
 }
