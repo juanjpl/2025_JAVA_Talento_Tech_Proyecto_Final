@@ -4,6 +4,9 @@ import com.techlab.speedrun.entity.Product;
 import com.techlab.speedrun.repository.IProductRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.Optional;
+
 @Service
 public class ProductService {
 
@@ -17,7 +20,18 @@ public class ProductService {
     public Product createProduct(Product product) {
 
         System.out.println("Creating product " + product);
-
         return this.productRepository.save(product);
+    }
+
+    public Product getProductByID(long id) {
+        Optional<Product> productOptional = this.productRepository.findById(id);
+        if (productOptional.isEmpty()) {
+            throw new RuntimeException("El producto no fue encontrado.");
+        }
+        return productOptional.get();
+    }
+
+    public List<Product> findAllProducts(String name, String category) {
+        return this.productRepository.findAll();
     }
 }

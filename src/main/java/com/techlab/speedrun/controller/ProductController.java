@@ -2,9 +2,9 @@ package com.techlab.speedrun.controller;
 
 import com.techlab.speedrun.entity.Product;
 import com.techlab.speedrun.service.ProductService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController  //con esto se avisa que vamos a generar los endpoint de entrada
 
@@ -22,5 +22,15 @@ public class ProductController {
     @PostMapping("/products")
     public Product createProduct(@RequestBody Product product) {
         return this.productService.createProduct(product);
+    }
+
+    @GetMapping("/products/{id}")
+    public Product getProductById(@PathVariable Long id) {
+    return this.productService.getProductByID(id);
+    }
+
+    @GetMapping("/products")
+    public List<Product> getAllProducts(@RequestParam(required = false) String name, @RequestParam(required = false) String category) {
+        return this.productService.findAllProducts(name, category);
     }
 }
