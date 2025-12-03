@@ -33,4 +33,14 @@ public class ProductController {
     public List<Product> getAllProducts(@RequestParam(required = false , defaultValue = "") String name, @RequestParam(required = false , defaultValue = "") String category) {
         return this.productService.findAllProducts(name, category);
     }
+
+    @PutMapping("/product/{id}")
+    public Product updateProductByID(@PathVariable Long id, @RequestBody Product dataToUpdate){
+        return this.productService.updateProductByID(id, dataToUpdate);
+    }
+
+    @DeleteMapping("/products/{id}")
+    public Product deleteByID(@PathVariable Long id){
+        return this.productService.deleteProductByID(id);
+    }
 }

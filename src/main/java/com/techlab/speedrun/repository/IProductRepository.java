@@ -10,11 +10,11 @@ import java.util.List;
 //<Tipo de dato, tipo de dato del ID>  --->> Entidad a generar
 public interface IProductRepository extends JpaRepository<Product, Long> {
 
-    List<Product> findByNameContaining(String name);
-
-    List<Product> findByCategory(String name);
-
-    List<Product> findByNameContainingAndCategory(String name, String category);
-
     List<Product> findByNameContainingIgnoreCase(String name);
+
+    List<Product> findByCategoryContainingIgnoreCase(String category);
+
+    List<Product> findByNameContainingIgnoreCaseAndCategoryIgnoreCase(String name, String category);
+
+   
 }
